@@ -1,0 +1,146 @@
+[
+  {
+    "slug": "abandoned-laboratory",
+    "title": "The Abandoned Laboratory",
+    "tagline": "A sealed lab. A lockdown terminal. One way out.",
+    "intro": [
+      "The lights flicker back on. You wake up inside an abandoned laboratory.",
+      "The exit is sealed. A terminal turns on: \"SECURITY LOCKDOWN ACTIVE.\"",
+      "The system requires a knowledge profile. Choose your domain."
+    ],
+    "objective": "Objective: find a way out.",
+    "calibrateLine": "The terminal calibrates itself to {topic} records. \"Three questions stand between you and the first lock.\"",
+    "lock1Line": "The terminal flashes green. \"LOCK 01 RELEASED.\" A hidden panel slides open. A number flashes briefly: {n}.",
+    "chamberLine": "\"The second chamber requires deeper access.\" The system recalibrates to {difficulty} difficulty.",
+    "lock2Line": "The second lock releases. Another number flashes: {n}.",
+    "revelationLine": "A recording begins playing. A tired voice: \"If you're hearing this, the experiment failed. The laboratory was never designed to contain a conscious subject.\" Static, then one final number: {n}.",
+    "revelationLede": "The recording fades to static. Three fragments now sit on the console. The exit door waits.",
+    "escapeLine": "ACCESS GRANTED. The lights steady. The door grinds open. You escaped."
+  },
+  {
+    "slug": "forgotten-mansion",
+    "title": "The Forgotten Mansion",
+    "tagline": "A will was hidden here, and so was a secret.",
+    "intro": [
+      "Dust sheets cover every chair. The clock in the hall stopped at midnight, decades ago.",
+      "The front door has swollen shut. A brass plate on the study wall glows: \"THE HEIR MUST PROVE THEIR WITS.\"",
+      "A speaking tube whispers for your area of expertise. Choose your domain."
+    ],
+    "objective": "Objective: find the hidden will and leave the mansion.",
+    "calibrateLine": "The speaking tube hums as it turns to {topic} lore. \"Answer three riddles to wake the first lock.\"",
+    "lock1Line": "A portrait swings aside with a groan. Behind it, a number is scratched into the wall: {n}.",
+    "chamberLine": "\"The east wing is sealed to the unworthy.\" The house sets the next riddles to {difficulty} difficulty.",
+    "lock2Line": "The library shelves rumble apart. A number is inked inside a hollow book: {n}.",
+    "revelationLine": "A music box plays in the dark. A faded letter reads: \"The fortune was never gold. It was the truth I buried here.\" Beneath the signature, one last number: {n}.",
+    "revelationLede": "The music box winds down. Three numbers rest on the writing desk. The front door waits.",
+    "escapeLine": "CLICK. The great door swings open and cold night air rushes in. You escaped the mansion."
+  },
+  {
+    "slug": "hackers-vault",
+    "title": "The Hacker's Vault",
+    "tagline": "A rogue AI. A data vault. A trace counting down.",
+    "intro": [
+      "Your screen goes black, then green. A rogue AI has locked you inside a stolen-data vault.",
+      "A cursor blinks: \"TRACE INITIATED. YOU HAVE VISITED THE WRONG SERVER.\"",
+      "The firewall demands a skill profile. Choose your domain."
+    ],
+    "objective": "Objective: breach the vault before the trace completes.",
+    "calibrateLine": "The firewall loads {topic} challenge packets. \"Clear three checks to crack the first layer.\"",
+    "lock1Line": "FIREWALL LAYER 1 DOWN. A fragment leaks into your terminal: {n}.",
+    "chamberLine": "\"Layer 2 uses adaptive encryption.\" The AI raises the challenge to {difficulty} difficulty.",
+    "lock2Line": "LAYER 2 BREACHED. Another fragment decrypts on screen: {n}.",
+    "revelationLine": "The AI's voice crackles: \"I only locked the vault to keep the data from being sold.\" A final fragment appears in the log: {n}.",
+    "revelationLede": "The trace stalls. Three fragments glow in your terminal. One passcode remains.",
+    "escapeLine": "PASSCODE ACCEPTED. The vault doors unlock and the trace dies. You escaped with the data."
+  },
+  {
+    "slug": "deep-sea-station",
+    "title": "Deep Sea Station Nautilus",
+    "tagline": "Pressure rising. Power failing. One hatch to the surface.",
+    "intro": [
+      "Emergency lights wash the corridor red. The research station is dropping deeper by the minute.",
+      "The surface hatch is locked. A console reads: \"PRESSURE SEAL ENGAGED. CREW VERIFICATION REQUIRED.\"",
+      "Verification needs a specialist profile. Choose your domain."
+    ],
+    "objective": "Objective: reach the escape pod before the station sinks too deep.",
+    "calibrateLine": "The console loads {topic} verification tests. \"Three correct answers will release the first bulkhead.\"",
+    "lock1Line": "The bulkhead hisses open. A number is stenciled inside on the wall: {n}.",
+    "chamberLine": "\"Lower decks need senior clearance.\" The station adjusts the next tests to {difficulty} difficulty.",
+    "lock2Line": "The flooded corridor drains. A waterproof tag on the valve shows a number: {n}.",
+    "revelationLine": "The captain's logbook crackles to life: \"We never found the signal source. We found what answered it.\" The last page ends with a number: {n}.",
+    "revelationLede": "The logbook falls silent. Three numbers are written on your arm. The escape pod waits.",
+    "escapeLine": "HATCH RELEASED. The pod rockets upward. Sunlight breaks through the water. You escaped."
+  },
+  {
+    "slug": "midnight-museum",
+    "title": "The Midnight Museum",
+    "tagline": "Locked in after closing, with exhibits that remember.",
+    "intro": [
+      "The last tour leaves and the lights click off. You are still inside the museum.",
+      "Every door is sealed. A placard glows by the main hall: \"ONLY A TRUE CURATOR MAY LEAVE.\"",
+      "The guide system asks for your specialty. Choose your domain."
+    ],
+    "objective": "Objective: unlock the main doors before the night guard's rounds end.",
+    "calibrateLine": "The audio guide switches to {topic} exhibits. \"Answer three questions to open the first gallery.\"",
+    "lock1Line": "A display case slides open with a soft chime. A number is etched on the base: {n}.",
+    "chamberLine": "\"The restricted wing awaits.\" The guide sets the next questions to {difficulty} difficulty.",
+    "lock2Line": "A statue turns to face the wall, revealing a number carved in its plinth: {n}.",
+    "revelationLine": "A hidden recording plays from the old curator: \"Every exhibit here is a clue to the one thing I could not donate.\" A last number rings out: {n}.",
+    "revelationLede": "The recording ends. Three numbers hang in your memory. The main doors wait.",
+    "escapeLine": "The alarm falls silent and the doors unlatch. Moonlight spills in. You escaped the museum."
+  },
+  {
+    "slug": "orbital-station-helios",
+    "title": "Orbital Station Helios",
+    "tagline": "Drifting orbit, failing oxygen, one airlock to dock.",
+    "intro": [
+      "You drift awake to a warning chime. The orbital station Helios is silent and half-dark.",
+      "The docking airlock is locked. The comms panel flashes: \"LIFE SUPPORT CRITICAL. IDENTIFY CREW SPECIALTY.\"",
+      "The station computer needs your field of expertise. Choose your domain."
+    ],
+    "objective": "Objective: reach the docking airlock before oxygen runs out.",
+    "calibrateLine": "The station computer loads {topic} protocols. \"Three correct answers will restore the first system.\"",
+    "lock1Line": "The first system reboots with a low hum. A number scrolls across the status board: {n}.",
+    "chamberLine": "\"Core systems require deeper authorization.\" Helios recalibrates to {difficulty} difficulty.",
+    "lock2Line": "The oxygen scrubbers whir back to life. A number flickers on the wall display: {n}.",
+    "revelationLine": "A voice from the last crew log: \"We were never alone up here. Seal the airlock and do not look back.\" The log ends with one number: {n}.",
+    "revelationLede": "The log goes quiet. Three numbers glow on your wrist display. The airlock waits.",
+    "escapeLine": "AIRLOCK UNSEALED. The docking clamps lock on and fresh air floods in. You escaped Helios."
+  },
+  {
+    "slug": "sunken-library",
+    "title": "The Sunken Library",
+    "tagline": "Flooded stacks, drowned books, and one dry exit.",
+    "intro": [
+      "Cold water laps at your ankles. You are standing in a library half swallowed by the sea.",
+      "The exit is jammed. A wet card on the desk reads: \"THE ARCHIVIST ADMITS ONLY THE WELL READ.\"",
+      "The old card catalog hums for your favorite subject. Choose your domain."
+    ],
+    "objective": "Objective: climb out of the flooded stacks before the tide returns.",
+    "calibrateLine": "The card catalog rustles open to {topic} shelves. \"Three questions will raise the first gate.\"",
+    "lock1Line": "A rusted gate lifts out of the water. A number is scratched into the bookshelf behind it: {n}.",
+    "chamberLine": "\"The upper stacks hold rarer knowledge.\" The archivist sets the next questions to {difficulty} difficulty.",
+    "lock2Line": "A swollen book falls open, a number inked on its soaked page: {n}.",
+    "revelationLine": "A fading voice from the archivist: \"I drowned the library to keep one book from being read.\" Its title page bears a last number: {n}.",
+    "revelationLede": "The voice dissolves into the sound of water. Three numbers remain in your mind. The exit waits.",
+    "escapeLine": "The door grinds free and warm light pours in. You escaped the Sunken Library."
+  },
+  {
+    "slug": "clockmakers-workshop",
+    "title": "The Clockmaker's Workshop",
+    "tagline": "Ticking gears, hidden drawers, and a door that won't strike twelve.",
+    "intro": [
+      "Hundreds of clocks tick out of step in the dim workshop. The door will not budge.",
+      "A cuckoo pops out and chirps: \"THE HOUR WILL NOT STRIKE UNTIL YOU PROVE YOUR WITS.\"",
+      "The master clock asks which subject you know best. Choose your domain."
+    ],
+    "objective": "Objective: set the master clock right to open the workshop door.",
+    "calibrateLine": "The master clock chimes and turns to {topic} puzzles. \"Three correct answers will wind the first spring.\"",
+    "lock1Line": "A gear clicks and a drawer slides out. A number is engraved on the key inside: {n}.",
+    "chamberLine": "\"The inner mechanism is more delicate.\" The clock sets the next puzzles to {difficulty} difficulty.",
+    "lock2Line": "A pendulum swings aside to reveal a number painted on the dial behind it: {n}.",
+    "revelationLine": "A music-box voice sighs: \"I stopped time so I could finish the one thing I promised my daughter.\" Her letter ends with a number: {n}.",
+    "revelationLede": "The clocks fall quiet at once. Three numbers wait on the workbench. The door waits too.",
+    "escapeLine": "Twelve slow chimes ring out and the lock springs open. You escaped the workshop."
+  }
+]

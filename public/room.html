@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Room — MindVault AI</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="vault-dial"></span>MindVault <span class="sub">AI</span></a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="rooms.html">Rooms</a></li>
+      <li><a href="leaderboard.html">Leaderboard</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span class="nav-user">Hey, <strong data-user-name></strong></span>
+      <button class="btn btn--ghost btn--sm" data-logout>Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="room-shell">
+  <div class="container">
+
+    <!-- INTRO / CINEMATIC -->
+    <div class="intro-screen" id="intro-screen">
+      <div class="intro-screen__flicker" aria-hidden="true"></div>
+      <span class="intro-eyebrow">SECURITY LOCKDOWN ACTIVE</span>
+      <h1 id="room-title">Room</h1>
+      <p class="intro-line" id="intro-line"></p>
+      <div class="intro-actions">
+        <button class="btn btn--ghost" id="btn-intro-skip" hidden>Skip</button>
+        <button class="btn btn--primary" id="btn-intro-next">Continue</button>
+      </div>
+    </div>
+
+    <!-- GAMEPLAY -->
+    <div id="game-area" hidden>
+
+      <div class="game-hud">
+        <h1 id="room-title-2">The Abandoned Laboratory</h1>
+        <div class="hud-stats">
+          <div class="hud-stat">
+            <span class="hud-stat__label">Time</span>
+            <span class="hud-stat__value" id="timer-display">00:00</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat__label">Topic</span>
+            <span class="hud-stat__value" id="hud-topic">—</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat__label">Difficulty</span>
+            <span class="hud-stat__value" id="hud-difficulty">—</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat__label">Attempts</span>
+            <span class="hud-stat__value" id="attempts-total">0</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat__label">Hints</span>
+            <span class="hud-stat__value" id="hints-total">0</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat__label">Progress</span>
+            <span class="hud-stat__value" id="progress-total">0/7</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-layout">
+        <!-- environment: swaps between topic grid / question terminal / final keypad -->
+        <div class="room-scene" id="room-scene">
+          <div class="scene-fog" aria-hidden="true"></div>
+          <div class="scene-content" id="scene-content"></div>
+        </div>
+
+        <!-- sidebar: story log + discovered clues -->
+        <aside class="room-sidebar">
+          <div class="sidebar-panel">
+            <h3>Story Log</h3>
+            <div class="story-log" id="story-log"></div>
+          </div>
+          <div class="sidebar-panel">
+            <h3>Discovered Clues</h3>
+            <ul class="clue-list" id="clue-list">
+              <li class="clue-empty">Nothing discovered yet.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- COMPLETION -->
+    <div class="completion-overlay" id="completion-overlay" hidden>
+      <h1>You Escaped 🔓</h1>
+      <p class="sub">The lab door slides open. Here's how you performed.</p>
+
+      <div class="result-grid">
+        <div class="result-item"><div class="result-item__label">Topic</div><div class="result-item__value" id="result-topic">—</div></div>
+        <div class="result-item"><div class="result-item__label">Time</div><div class="result-item__value" id="result-time">—</div></div>
+        <div class="result-item"><div class="result-item__label">Accuracy</div><div class="result-item__value" id="result-accuracy">—</div></div>
+        <div class="result-item"><div class="result-item__label">Hints Used</div><div class="result-item__value" id="result-hints">—</div></div>
+        <div class="result-item"><div class="result-item__label">Incorrect Attempts</div><div class="result-item__value" id="result-incorrect">—</div></div>
+        <div class="result-item"><div class="result-item__label">Final Question Difficulty</div><div class="result-item__value" id="result-difficulty">—</div></div>
+        <div class="result-item"><div class="result-item__label">Performance Score</div><div class="result-item__value" id="result-score">—</div></div>
+        <div class="result-item"><div class="result-item__label">New Level</div><div class="result-item__value"><span class="level-pill" id="result-level">—</span></div></div>
+      </div>
+
+      <div class="unlock-note" id="unlock-note" hidden></div>
+
+      <div class="completion-actions">
+        <a class="btn btn--primary" id="btn-retry-room" href="#" hidden>Retry This Room</a>
+        <a class="btn btn--primary" id="btn-next-room" href="#" hidden>Enter Next Room</a>
+        <a class="btn btn--primary" id="btn-scorecard" href="#" hidden>View Scorecard</a>
+        <a class="btn btn--ghost" href="dashboard.html">Go to Dashboard</a>
+        <a class="btn btn--ghost" href="leaderboard.html">View Leaderboard</a>
+        <a class="btn btn--ghost" href="rooms.html">More Rooms</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/api.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

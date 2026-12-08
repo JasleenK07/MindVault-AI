@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Profile — MindVault AI</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="vault-dial"></span>MindVault <span class="sub">AI</span></a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="rooms.html">Rooms</a></li>
+      <li><a href="leaderboard.html">Leaderboard</a></li>
+      <li><a href="profile.html" class="active">Profile</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span class="nav-user">Hey, <strong data-user-name></strong></span>
+      <button class="btn btn--ghost btn--sm" data-logout>Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-head">
+    <h1>Your Profile</h1>
+    <p>Everything the vault knows about your performance.</p>
+  </div>
+
+  <div class="profile-grid">
+    <div class="profile-card">
+      <div class="profile-avatar" id="profile-avatar">?</div>
+      <div class="avatar-actions">
+        <label class="btn btn--ghost btn--sm" for="avatar-input">Change Photo</label>
+        <input type="file" id="avatar-input" accept="image/png,image/jpeg,image/webp" hidden />
+        <button type="button" class="btn btn--ghost btn--sm" id="btn-avatar-remove" hidden>Remove</button>
+      </div>
+      <h2 id="profile-name">—</h2>
+      <div class="muted" id="profile-email">—</div>
+      <div class="profile-meta">
+        <div><span>Joined</span><span id="profile-joined">—</span></div>
+        <div><span>Difficulty Level</span><span class="level-pill level-pill--beginner" id="stat-level">Beginner</span></div>
+        <div><span>Rooms Unlocked</span><span id="stat-unlocked">—</span></div>
+      </div>
+      <p class="level-message" id="level-message"></p>
+    </div>
+
+    <div>
+      <div class="stat-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 22px;">
+        <div class="stat-card">
+          <div class="stat-card__label">Rooms Completed</div>
+          <div class="stat-card__value" id="stat-rooms">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">Best Time</div>
+          <div class="stat-card__value" id="stat-best-time">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">Accuracy</div>
+          <div class="stat-card__value" id="stat-accuracy">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">Hints Used</div>
+          <div class="stat-card__value" id="stat-hints">0</div>
+        </div>
+      </div>
+
+      <div class="panel-card" style="margin-bottom: 22px;">
+        <h2>Performance Score</h2>
+        <div class="performance-bar"><div class="performance-bar__fill" id="performance-bar-fill"></div></div>
+        <div class="muted" id="performance-score-label" style="font-family: var(--font-mono); font-size: 0.85rem;">0 / 100</div>
+      </div>
+
+      <div class="panel-card" style="margin-bottom: 22px;">
+        <h2>Lifetime Totals</h2>
+        <div class="stat-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 0;">
+          <div class="stat-card">
+            <div class="stat-card__label">Total Hints</div>
+            <div class="stat-card__value" id="total-hints">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Total Time Played</div>
+            <div class="stat-card__value" id="total-time">00:00</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Perfect Runs</div>
+            <div class="stat-card__value" id="perfect-runs">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card" style="margin-bottom: 22px;">
+        <h2>Best Runs</h2>
+        <ul class="history-list" id="best-runs-list"></ul>
+      </div>
+
+      <div class="panel-card">
+        <h2>Room History</h2>
+        <ul class="history-list" id="history-list"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

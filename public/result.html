@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Scorecard — MindVault AI</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+<link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="vault-dial"></span>MindVault <span class="sub">AI</span></a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="rooms.html">Rooms</a></li>
+      <li><a href="leaderboard.html">Leaderboard</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span class="nav-user">Hey, <strong data-user-name></strong></span>
+      <button class="btn btn--ghost btn--sm" data-logout>Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-head">
+    <h1>Game Scorecard</h1>
+    <p id="result-subtitle">Loading your results…</p>
+  </div>
+
+  <div id="scorecard" hidden>
+    <div class="result-grid scorecard-totals">
+      <div class="result-item"><div class="result-item__label">Total Score</div><div class="result-item__value" id="sc-score">—</div></div>
+      <div class="result-item"><div class="result-item__label">Completion Time</div><div class="result-item__value" id="sc-time">—</div></div>
+      <div class="result-item"><div class="result-item__label">Hints Used</div><div class="result-item__value" id="sc-hints">—</div></div>
+      <div class="result-item"><div class="result-item__label">Status</div><div class="result-item__value" id="sc-status">—</div></div>
+      <div class="result-item"><div class="result-item__label">Vaults Cleared</div><div class="result-item__value" id="sc-cleared">—</div></div>
+      <div class="result-item"><div class="result-item__label">Started</div><div class="result-item__value" id="sc-started">—</div></div>
+    </div>
+
+    <div class="scorecard-table-wrap">
+      <table class="scorecard-table">
+        <thead>
+          <tr><th>Room</th><th>Score</th><th>Time</th><th>Hints</th><th>Accuracy</th><th>Tries</th><th>Result</th></tr>
+        </thead>
+        <tbody id="sc-rooms"></tbody>
+      </table>
+    </div>
+
+    <div class="send-card" id="send-card" hidden>
+      <h3>E-mail this scorecard</h3>
+      <form id="send-form" novalidate>
+        <label for="send-email">Email address</label>
+        <div class="send-card__row">
+<input type="email" id="send-email" placeholder="you@example.com" autocomplete="email" maxlength="254" required readonly />          <button type="submit" class="btn btn--primary" id="send-btn">Send Scorecard</button>
+        </div>
+        <p class="send-card__msg" id="send-msg" role="status"></p>
+      </form>
+    </div>
+
+    <div class="send-card" id="active-card" hidden>
+      <h3>This game is still in progress</h3>
+      <p>You can e-mail the scorecard once the game is finished.</p>
+      <div class="completion-actions">
+        <a class="btn btn--primary" href="rooms.html">Continue Playing</a>
+        <button class="btn btn--ghost" id="btn-end-game" type="button">Finish Game Now</button>
+      </div>
+    </div>
+
+    <div class="completion-actions scorecard-actions">
+      <a class="btn btn--ghost" href="rooms.html">Back to Rooms</a>
+      <a class="btn btn--ghost" href="leaderboard.html">View Leaderboard</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/result.js"></script>
+</body>
+</html>

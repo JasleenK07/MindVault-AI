@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rooms — MindVault AI</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="vault-dial"></span>MindVault <span class="sub">AI</span></a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="rooms.html" class="active">Rooms</a></li>
+      <li><a href="leaderboard.html">Leaderboard</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span class="nav-user">Hey, <strong data-user-name></strong></span>
+      <button class="btn btn--ghost btn--sm" data-logout>Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-head">
+    <h1>Choose Your Vault</h1>
+    <p>Three chambers. Reach the required score in each room to unlock the next.</p>
+  </div>
+
+  <div class="game-panel" id="game-panel"></div>
+
+  <div class="rooms-grid" id="rooms-grid"></div>
+
+  <section class="games-history">
+    <h2>Your Games</h2>
+    <p class="games-history__sub">Every play-through is saved separately. Open a past scorecard any time.</p>
+    <ul class="games-list" id="games-list"></ul>
+  </section>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/game.js"></script>
+<script src="js/games.js"></script>
+</body>
+</html>

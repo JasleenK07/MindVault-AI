@@ -1,0 +1,24 @@
+/* react.css - small extra styles for parts that exist only in the React app.
+   Everything else uses the original CSS files from public/css. */
+
+.rx-muted { color: var(--text-muted); margin: 4px 0 10px; }
+
+/* Profile card (Dashboard -> ProfileCard -> UserAvatar) */
+.rx-profile { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
+.rx-profile h2 { margin: 0; }
+.rx-avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid var(--accent); }
+.rx-avatar--initials { display: grid; place-items: center; font-weight: 700; font-size: 1.3rem; color: var(--accent-2); background: rgba(139,108,255,0.15); }
+.rx-role { margin-left: 8px; font-size: 0.8rem; color: var(--amber); }
+
+/* Daily challenge: coins + timer */
+.rx-challenge { margin-bottom: 60px; }
+.rx-coins { font-weight: 700; color: var(--amber); }
+.rx-timer-row { margin: 0 0 14px; }
+.rx-timer { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent-2); }
+.rx-timer--low { color: var(--danger); }
+
+/* Room card best score */
+.rx-best { font-size: 0.88rem; color: var(--text-muted); margin: 0 0 12px; }
+
+/* NavLink adds class "active" automatically; the button-style links do not need the underline colour */
+.nav-actions a.active { color: inherit; }

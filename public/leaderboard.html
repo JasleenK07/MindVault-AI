@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Leaderboard — MindVault AI</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="vault-dial"></span>MindVault <span class="sub">AI</span></a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="rooms.html">Rooms</a></li>
+      <li><a href="leaderboard.html" class="active">Leaderboard</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span class="nav-user">Hey, <strong data-user-name></strong></span>
+      <button class="btn btn--ghost btn--sm" data-logout>Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-head">
+    <h1>Leaderboard</h1>
+    <p>Ranked from every player's best escape run, stored in the MindVault database.</p>
+  </div>
+
+  <div class="leaderboard-controls">
+    <div class="field-inline">
+      <label for="leaderboard-sort">Rank by</label>
+      <select id="leaderboard-sort">
+        <option value="score">Overall (Performance Score)</option>
+        <option value="time">Fastest Time</option>
+        <option value="accuracy">Best Accuracy</option>
+        <option value="rooms">Most Rooms Completed</option>
+      </select>
+    </div>
+    <div class="field-inline">
+      <label for="leaderboard-room">Room</label>
+      <select id="leaderboard-room">
+        <option value="all">All Rooms</option>
+        <option value="room1">The Abandoned Laboratory</option>
+        <option value="room2">The Forgotten Mansion</option>
+        <option value="room3">The Hacker's Vault</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="your-rank-banner" id="your-rank-banner"></div>
+
+  <div class="leaderboard-table-wrap">
+    <table class="leaderboard-table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Player</th>
+          <th>Room</th>
+          <th>Score</th>
+          <th>Time</th>
+          <th>Accuracy</th>
+          <th>Hints</th>
+          <th>Difficulty</th>
+        </tr>
+      </thead>
+      <tbody id="leaderboard-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

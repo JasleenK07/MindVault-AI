@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "sample-lighthouse",
+    "title": "The Lonely Lighthouse",
+    "tagline": "Storm outside, locked tower inside.",
+    "intro": [
+      "A storm pins you inside an old lighthouse.",
+      "The lamp room door is locked. A note reads: \"LIGHT THE BEACON TO LEAVE.\"",
+      "The lamp keeper asks for your specialty. Choose your domain."
+    ],
+    "objective": "Objective: light the beacon and open the door.",
+    "calibrateLine": "The keeper's logbook turns to {topic} pages. \"Answer three questions to unlock the stairs.\"",
+    "lock1Line": "The stair gate unlatches. A number is chalked on the wall: {n}.",
+    "chamberLine": "\"The lamp room needs a steadier hand.\" The next questions are set to {difficulty} difficulty.",
+    "lock2Line": "The lamp room lock turns. A number gleams on the lens: {n}.",
+    "revelationLine": "The keeper's last entry: \"The light was never for ships. It was for someone who never came home.\" The page ends with a number: {n}.",
+    "revelationLede": "The wind drops. Three numbers burn in your mind. The beacon door waits.",
+    "escapeLine": "The beacon blazes and the door swings open. You escaped the lighthouse."
+  }
+]

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — MindVault AI</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="vault-dial"></span>MindVault <span class="sub">AI</span></a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html" class="active">Dashboard</a></li>
+      <li><a href="rooms.html">Rooms</a></li>
+      <li><a href="leaderboard.html">Leaderboard</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span class="nav-user">Hey, <strong data-user-name></strong></span>
+      <button class="btn btn--ghost btn--sm" data-logout>Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-head">
+    <h1>Welcome back, <span id="welcome-name" style="color:var(--accent-2)"></span></h1>
+    <p>Here's where things stand in the vault.</p>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-card__label">Rooms Completed</div>
+      <div class="stat-card__value" id="stat-rooms">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card__label">Best Time</div>
+      <div class="stat-card__value" id="stat-best-time">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card__label">Accuracy</div>
+      <div class="stat-card__value" id="stat-accuracy">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card__label">Hints Used</div>
+      <div class="stat-card__value" id="stat-hints">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card__label">Difficulty Level</div>
+      <div class="stat-card__value"><span class="level-pill level-pill--beginner" id="stat-level">Beginner</span></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card__label">Avg. Score</div>
+      <div class="stat-card__value" id="stat-avg-score">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card__label">Leaderboard Rank</div>
+      <div class="stat-card__value" id="stat-rank">—</div>
+    </div>
+  </div>
+  <p class="level-message" id="level-message"></p>
+
+  <div class="dash-grid">
+    <div class="panel-card">
+      <h2>Quick Actions</h2>
+      <div class="action-row">
+        <a class="btn btn--primary" id="btn-continue" href="rooms.html">Explore Rooms</a>
+        <a class="btn btn--ghost" href="rooms.html">All Rooms</a>
+        <a class="btn btn--ghost" href="profile.html">View Profile</a>
+      </div>
+    </div>
+    <div class="panel-card">
+      <h2>Recent Activity</h2>
+      <ul class="history-list" id="recent-history"></ul>
+    </div>
+  </div>
+
+  <div class="panel-card challenge-card" id="challenge-box" style="margin-bottom: 60px;">
+    <div class="challenge-card__head">
+      <h2>Daily Mystery Challenge</h2>
+      <span class="challenge-source" id="challenge-source">Loading…</span>
+    </div>
+    <p class="challenge-question" id="challenge-question">Loading today's mystery challenge…</p>
+    <form id="challenge-form" class="challenge-form">
+      <button type="button" class="btn btn--ghost" data-answer="True">True</button>
+      <button type="button" class="btn btn--ghost" data-answer="False">False</button>
+      <button type="button" class="btn btn--sm btn--primary" id="btn-new-challenge">New Challenge</button>
+    </form>
+    <p class="challenge-result" id="challenge-result"></p>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/api.js"></script>
+</body>
+</html>
