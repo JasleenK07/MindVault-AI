@@ -259,3 +259,35 @@ client/
 - Coins live in React state only (reset on refresh); they are not saved in MongoDB.
 - Leaderboard, Profile, Admin and the game room are still the original HTML pages.
 - After finishing a room, the original game returns to `rooms.html` (the old page); use the navbar or `/app/rooms` to go back to React.
+## 10. React Concepts Used in the Frontend
+
+The React frontend demonstrates the following core React concepts:
+
+### 1. Components
+The application is divided into reusable components such as `Navbar`, `RoomCard`, `Timer`, and `ProfileCard`. This makes the code easier to maintain and reuse.
+
+### 2. useState Hook
+The `useState` hook manages data that can change over time. It is used in components such as `Timer` and `DailyChallenge` to manage countdowns, coins, and answers.
+
+### 3. useEffect Hook
+The `useEffect` hook handles side effects such as starting and cleaning up the countdown timer. It can also be used to perform operations when a component loads or when specific values change.
+
+### 4. Props
+Props allow parent components to pass data to child components. For example, `RoomCard` receives room details and the best score through props.
+
+### 5. Context API
+The `UserContext` component uses React Context to share authentication information across components. It provides login and logout functionality without passing user data through every component.
+
+### 6. React Router DOM
+React Router manages navigation between pages such as Login, Signup, Dashboard, Rooms, and Scorecard without requiring a full page reload.
+
+### 7. React Fragment
+The `Navbar` component uses a Fragment to group multiple elements without adding an unnecessary HTML element to the DOM.
+
+### 8. Protected Routes
+The `ProtectedRoute` component restricts access to authenticated users. Users who are not logged in cannot access protected pages.
+
+### 9. Forms
+The Login and Signup pages provide forms for user authentication. Form input is used to collect credentials and communicate with the backend API.
+
+These concepts make the frontend modular, reusable, and easier to maintain.
