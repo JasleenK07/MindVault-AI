@@ -364,127 +364,50 @@ SMTP_USER=your.address@gmail.com
 SMTP_PASS=your_google_app_password
 MAIL_FROM=MindVault AI <your.address@gmail.com>
 ```
-- Gmail: turn on 2-Step Verification, then create an **App Password** (Google Account -> Security -> App passwords).
-- For safe testing use a free Ethereal/Mailtrap inbox instead of a real mailbox.
-- Without SMTP settings the game still works; sending answers `503 Email sending is not configured`.
-- `.env` is in `.gitignore`. Never commit it or send it to anyone (the zip you shared contained one - rotate `JWT_SECRET` and any passwords in it if it left your machine).
-- Restart the server after changing `.env`. On first start MongoDB builds the two new unique indexes by itself.
-
-### Test checklist
-1. Register/login, open **Rooms**: only Room 1 is unlocked; Rooms 2 and 3 say "Locked · score N+ in ...".
-2. Direct API check (replace TOKEN): `POST /api/game/sessions {"roomId":"room2"}` returns **403** before Room 1 is passed.
-3. To see the "not enough score" path quickly, play Room 1 slowly and use hints, or temporarily set `ROOM1_MIN_SCORE_TO_UNLOCK_ROOM2=80`, restart, and finish Room 1 -> the end screen says what score is needed and offers **Retry This Room** (Room 2 stays locked, `403`).
-4. Set the threshold back to 40, finish Room 1 -> Room 2 unlocks. Repeat for Room 3 (threshold 50).
-5. Refresh/close the tab in the middle of a room, come back via **Rooms -> Continue Room**: same story title, same clues.
-6. Start another room/game: story titles differ between sessions (8 seeded stories; the cycle restarts after all are seen).
-7. Finish Room 3 (or **Finish game** on the Rooms page) -> scorecard page. Check totals match the per-room rows.
-8. Enter an email, press **Send Scorecard** -> success message and a formatted HTML mail. Wrong address format -> validation message. More than 5 sends in 15 minutes -> 429.
-9. Rooms page -> **Your Games**: previous games listed with their scorecards. **Start new game** ends the current one (kept in history) and gives a fresh game with only Room 1 open.
-10. Log in as a second user and open `result.html?game=<first user's game id>` -> 404 (authorization). Calling the email endpoint for it -> 404 as well.
-11. MongoDB check: `db.games.find().pretty()` shows `rooms.room1.score`, `rooms.room2.unlocked`, `totalScore`, `scorecardEmails`.
-
-### Known limits
-- Answers are still checked in the browser (as in the original), so hints/accuracy reported at completion come from the client. The server computes time and score and builds the e-mail only from its own saved data, but a determined player could still submit fake puzzle results. Moving answer checking to the server would be the next step.
-- Unlock status is now per game, so a player who unlocked rooms before this update starts a new game with only Room 1 open (their old runs, stats and leaderboard rows are untouched).
-- The scorecard can be sent to any address the player types, so it is limited to finished games, 5 sends per 15 minutes per user and 10 per game.
-
+For Gmail, use an App Password rather than your normal account password. SMTP configuration is optional: the game remains usable without it, but the email endpoint will report that email sending is not configured.
+Restart the backend after changing environment variables.
 ---
-
-## 9. React frontend (Vite) — CE-3 syllabus
-
-The original HTML/CSS/JS pages in `public/` are **unchanged and still work**.
-A React app was added in `client/` for these screens: **Login, Signup, Dashboard, Rooms, Scorecard**.
-The escape-room game itself (`public/room.html` + `public/js/game.js`) is still the original engine —
-React's "Start Room" button simply opens it. Both frontends use the same backend, the same
-JWT and the same localStorage keys (`mv_token`, `mv_user`), so logging in on React also logs you in for the game.
-
-### Backend changes
-Only `server.js` got a few lines: it serves the built React app at `/app` (and sends `index.html`
-for any `/app/...` URL so React Router works after a refresh). No route, model, middleware or API changed.
-
-### Run it
-
-```bash
-# 1. backend (as before)
-npm install
-npm run seed          # first time only
-npm run dev           # http://localhost:5000
-
-# 2a. React while developing (second terminal)
-npm run client:install
-npm run client:dev    # http://localhost:5173/app/  (talks to the backend through Vite's proxy)
-
-# 2b. OR build React once and let Express serve it
-npm run build:client  # creates client/dist
-# open http://localhost:5000/app/
-```
-
-### React folder structure
-
-```
-client/
-  index.html                 the one HTML page React renders into (<div id="root">)
-  vite.config.js             Vite + React (Babel) plugin, base /app/, proxy to Express
-  src/
-    main.jsx                 createRoot (Virtual DOM), BrowserRouter, UserProvider, CSS
-    App.jsx                  React Router routes
-    api.js                   fetch helper with the JWT (same as apiFetch in app.js)
-    react.css                small extra styles (old CSS files are imported as they are)
-    context/UserContext.jsx  Context API: logged-in user, login(), logout()
-    components/
-      Navbar.jsx             component + Fragment + useContext
-      RoomCard.jsx           props: room details + best score
-      Timer.jsx              useState + useEffect countdown
-      DailyChallenge.jsx     coins, answers, Timer, Open Trivia API
-      ProfileCard.jsx        props drilling (passes user on)
-      UserAvatar.jsx         props drilling (end of the chain)
-      ScoreRow.jsx           props: one room's scores
-      ProtectedRoute.jsx     only logged-in users
-    pages/
-      Login.jsx  Signup.jsx  Dashboard.jsx  Rooms.jsx  Scorecard.jsx
-```
-
-### React test checklist
-1. Open `/app/signup`, create an account → redirected to `/app/login`.
-2. Log in → Dashboard shows your name, stats, avatar/initials and the Daily Challenge.
-3. Answer the challenge before the 20-second timer ends → +10 coins for a right answer.
-4. Rooms → locked rooms show the score needed; "Start Room" opens the original game.
-5. Finish a game → Scorecard page → "Send Scorecard" (needs SMTP in `.env`).
-6. Refresh on `/app/rooms` → still logged in (token checked with `GET /api/auth/me`).
-
-### Known limits
-- Coins live in React state only (reset on refresh); they are not saved in MongoDB.
-- Leaderboard, Profile, Admin and the game room are still the original HTML pages.
-- After finishing a room, the original game returns to `rooms.html` (the old page); use the navbar or `/app/rooms` to go back to React.
-## 10. React Concepts Used in the Frontend
-
-The React frontend demonstrates the following core React concepts:
-
-### 1. Components
-The application is divided into reusable components such as `Navbar`, `RoomCard`, `Timer`, and `ProfileCard`. This makes the code easier to maintain and reuse.
-
-### 2. useState Hook
-The `useState` hook manages data that can change over time. It is used in components such as `Timer` and `DailyChallenge` to manage countdowns, coins, and answers.
-
-### 3. useEffect Hook
-The `useEffect` hook handles side effects such as starting and cleaning up the countdown timer. It can also be used to perform operations when a component loads or when specific values change.
-
-### 4. Props
-Props allow parent components to pass data to child components. For example, `RoomCard` receives room details and the best score through props.
-
-### 5. Context API
-The `UserContext` component uses React Context to share authentication information across components. It provides login and logout functionality without passing user data through every component.
-
-### 6. React Router DOM
-React Router manages navigation between pages such as Login, Signup, Dashboard, Rooms, and Scorecard without requiring a full page reload.
-
-### 7. React Fragment
-The `Navbar` component uses a Fragment to group multiple elements without adding an unnecessary HTML element to the DOM.
-
-### 8. Protected Routes
-The `ProtectedRoute` component restricts access to authenticated users. Users who are not logged in cannot access protected pages.
-
-### 9. Forms
-The Login and Signup pages provide forms for user authentication. Form input is used to collect credentials and communicate with the backend API.
-
-These concepts make the frontend modular, reusable, and easier to maintain.
+Testing Checklist
+Player flows
+[ ] Register a new account and log in.
+[ ] Confirm the dashboard loads player information and statistics.
+[ ] Start Room 1 and complete its puzzles.
+[ ] Confirm Room 2 unlocks only after the required score is achieved.
+[ ] Confirm Room 3 follows the configured Room 2 threshold.
+[ ] Retry a room when the score is below its threshold.
+[ ] Refresh during an unfinished session and confirm it can be resumed.
+[ ] Confirm a new session can select a different story.
+[ ] Open game history and review previous scorecards.
+[ ] Finish a game and verify the scorecard totals.
+[ ] Test scorecard email after configuring SMTP.
+Profile and administration
+[ ] Upload a valid PNG/JPG/WEBP avatar.
+[ ] Confirm unsupported file types and files larger than 2 MB are rejected.
+[ ] Register using the configured `ADMIN_EMAIL`.
+[ ] Confirm an admin can access the admin area.
+[ ] Confirm a normal user cannot access admin-only endpoints.
+[ ] Import a valid story JSON file as an admin.
+React frontend
+[ ] Open `/app/signup` and create an account.
+[ ] Log in and confirm the dashboard appears.
+[ ] Complete the Daily Challenge before its timer expires.
+[ ] Open the Rooms page and confirm room lock states.
+[ ] Start a room and confirm the original game opens.
+[ ] Refresh a protected React page and confirm authentication is restored.
+---
+Known Limitations
+The JWT is stored in `localStorage`. An `httpOnly` cookie-based approach with appropriate CSRF protection would provide stronger protection against token theft through XSS.
+Puzzle answers are checked in the browser in the original gameplay implementation. The server calculates and stores time and score, but client-side answer checking means a determined user could submit manipulated puzzle results.
+Daily Challenge coins are held in React state and reset when the page is refreshed; they are not persisted in MongoDB.
+The leaderboard, profile, admin interface, and game room continue to use the original HTML pages rather than React screens.
+Email scorecards require SMTP configuration.
+The React application is a frontend for selected screens; the escape-room gameplay itself still uses the original JavaScript game engine.
+---
+Future Improvements
+Potential areas for further development include:
+Move puzzle-answer validation to the backend.
+Store Daily Challenge coins and related activity in MongoDB.
+Migrate the remaining profile, leaderboard, and admin screens to React.
+Use secure, HTTP-only cookies for authentication with CSRF protection.
+Add automated unit and integration tests for API routes and game logic.
+Add deployment configuration and production monitoring.
